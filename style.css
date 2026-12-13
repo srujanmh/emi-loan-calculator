@@ -1,0 +1,76 @@
+:root {
+  --bg: #0f1420;
+  --card: #171e2e;
+  --line: #263049;
+  --text: #e8ecf5;
+  --muted: #8d97ad;
+  --principal: #4cc9a6;
+  --interest: #f2a65a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1a2236, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 18px 60px; }
+
+header h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: -0.02em; }
+.sub { margin: 0 0 24px; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+.inputs { display: grid; gap: 18px; }
+.inputs label span { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 8px; }
+.inputs output { font-weight: 600; font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--principal); }
+
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.stat small { display: block; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.stat strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.stat.big { grid-column: 1 / -1; }
+.stat.big strong { font-size: 2.4rem; color: var(--principal); }
+
+.bar { grid-column: 1 / -1; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); }
+.bar span { transition: width 0.25s ease; }
+#barPrincipal { background: var(--principal); }
+#barInterest { background: var(--interest); }
+
+.legend { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 0.85rem; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 6px 0 12px; }
+.legend i:first-child { margin-left: 0; }
+.legend .p { background: var(--principal); }
+.legend .i { background: var(--interest); }
+
+.savings {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(76, 201, 166, 0.12);
+  color: var(--principal);
+}
+
+.table-wrap { max-height: 360px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { position: sticky; top: 0; background: var(--card); color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+
+@media (max-width: 560px) {
+  .results { grid-template-columns: 1fr 1fr; }
+  .stat.big strong { font-size: 2rem; }
+}
